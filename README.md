@@ -143,6 +143,4 @@ Do not commit virtual environments, uploaded PDFs, or extracted images. The `dat
 
 If you use a `.venv` folder instead of `venv/`, add `.venv/` to `.gitignore` locally or rename your environment folder to match the existing rule.
 
-## License
 
-Specify your license here (e.g. MIT). Add a `LICENSE` file in the repository root when you choose one.
