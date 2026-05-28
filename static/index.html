@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF Image Analyzer</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>PDF Image Analyzer</h1>
+      <p>Upload a PDF to detect embedded images, review details, then extract as PNG or JPEG with optional size limits.</p>
+    </header>
+
+    <section class="card upload-card">
+      <label class="dropzone" id="dropzone" for="pdfInput">
+        <input type="file" id="pdfInput" accept=".pdf,application/pdf" hidden />
+        <span class="dropzone-icon">📄</span>
+        <span class="dropzone-text">Drop a PDF here or click to browse</span>
+        <span class="dropzone-hint" id="fileName">No file selected</span>
+      </label>
+      <button type="button" id="analyzeBtn" class="btn primary" disabled>Analyze PDF</button>
+    </section>
+
+    <section id="analysisSection" class="card hidden">
+      <h2>Analysis</h2>
+      <div class="summary" id="summary"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><input type="checkbox" id="selectAll" title="Select all" /></th>
+              <th>#</th>
+              <th>Page</th>
+              <th>Size (px)</th>
+              <th>Detected</th>
+              <th>Colorspace</th>
+              <th>File size</th>
+            </tr>
+          </thead>
+          <tbody id="imageTable"></tbody>
+        </table>
+      </div>
+
+      <div class="extract-bar">
+        <label>
+          Export format
+          <select id="formatSelect">
+            <option value="png">PNG</option>
+            <option value="jpeg">JPEG</option>
+            <option value="jpg">JPG</option>
+          </select>
+        </label>
+        <label>
+          Max file size
+          <select id="maxSizeSelect" title="Compress images over this limit when extracting">
+            <option value="none">No limit (original)</option>
+            <option value="10">10 MB max</option>
+            <option value="5" selected>5 MB max</option>
+          </select>
+        </label>
+        <button type="button" id="extractBtn" class="btn primary">Extract selected images</button>
+        <button type="button" id="extractAllBtn" class="btn secondary">Extract all</button>
+      </div>
+    </section>
+
+    <section id="resultsSection" class="card hidden">
+      <h2>Extracted images</h2>
+      <p id="resultsMessage"></p>
+      <a id="zipLink" class="btn secondary hidden" href="#" download>Download all (.zip)</a>
+      <ul id="downloadList" class="download-list"></ul>
+    </section>
+
+    <div id="status" class="status hidden" role="status"></div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
